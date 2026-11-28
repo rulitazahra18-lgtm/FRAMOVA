@@ -1,0 +1,8 @@
+{
+  "name": "SmartFarm AI",
+  "description": "Platform manajemen peternakan cerdas berbasis AI untuk mengelola ternak, kandang, pakan, kesehatan, produksi, keuangan, jadwal, dan perencanaan bisnis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

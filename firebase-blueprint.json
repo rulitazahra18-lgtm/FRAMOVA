@@ -1,0 +1,395 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public non-PII profile of a SmartFarm AI user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "experienceLevel": { "type": "string", "enum": ["pemula", "menengah", "profesional"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "aiConsent": { "type": "boolean" },
+        "activeFarmId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "planTier": { "type": "string", "enum": ["free", "premium", "ai_premium", "business", "enterprise"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "experienceLevel", "onboardingCompleted", "aiConsent", "planTier", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII document for the user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "location": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Farm": {
+      "title": "Farm",
+      "description": "Tenant farm workspace entity supporting multiple farms per account.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "landAreaSqm": { "type": "number" },
+        "hasLand": { "type": "boolean" },
+        "hasCoop": { "type": "boolean" },
+        "hasLivestock": { "type": "boolean" },
+        "managementSystem": { "type": "string", "maxLength": 80 },
+        "teamPreference": { "type": "string", "enum": ["mandiri", "keluarga", "karyawan", "tim"] },
+        "livestockTypes": { "type": "array" },
+        "planTier": { "type": "string", "enum": ["free", "premium", "ai_premium", "business", "enterprise"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "location", "ownerId", "hasLand", "hasCoop", "hasLivestock", "managementSystem", "teamPreference", "livestockTypes", "planTier", "createdAt", "updatedAt"]
+    },
+    "FarmMember": {
+      "title": "FarmMember",
+      "description": "RBAC membership entry for a farm.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["owner", "manager", "staff"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "farmId", "farmOwnerId", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "OnboardingResponse": {
+      "title": "OnboardingResponse",
+      "description": "Smart onboarding questionnaire answers (ONB-02 to ONB-07).",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "experienceLevel": { "type": "string", "enum": ["pemula", "menengah", "profesional"] },
+        "planningBasis": { "type": "string", "enum": ["modal", "target"] },
+        "livestockTypes": { "type": "array" },
+        "customLivestockTypes": { "type": "array" },
+        "hasLand": { "type": "boolean" },
+        "hasCoop": { "type": "boolean" },
+        "hasLivestock": { "type": "boolean" },
+        "initialAnimalCount": { "type": "integer" },
+        "initialCoopCount": { "type": "integer" },
+        "landAreaSqm": { "type": "number" },
+        "managementSystem": { "type": "string", "maxLength": 80 },
+        "initialCapital": { "type": "number" },
+        "feedBudget": { "type": "number" },
+        "healthBudget": { "type": "number" },
+        "operationalBudget": { "type": "number" },
+        "expansionBudget": { "type": "number" },
+        "targetMonthlyProfit": { "type": "number" },
+        "targetGoalNote": { "type": "string", "maxLength": 200 },
+        "targets": { "type": "array" },
+        "teamPreference": { "type": "string", "enum": ["mandiri", "keluarga", "karyawan", "tim"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "userId", "experienceLevel", "livestockTypes", "hasLand", "hasCoop", "hasLivestock", "initialAnimalCount", "initialCoopCount", "landAreaSqm", "managementSystem", "initialCapital", "feedBudget", "healthBudget", "operationalBudget", "expansionBudget", "targets", "teamPreference", "createdAt", "updatedAt"]
+    },
+    "BusinessPlan": {
+      "title": "BusinessPlan",
+      "description": "AI Business Planner simulation output (ONB-08).",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recommendedTypes": { "type": "string", "maxLength": 1500 },
+        "capitalEstimate": { "type": "string", "maxLength": 1500 },
+        "coopEstimate": { "type": "string", "maxLength": 1500 },
+        "feedEstimate": { "type": "string", "maxLength": 1500 },
+        "operationalCostEstimate": { "type": "string", "maxLength": 1500 },
+        "productionEstimate": { "type": "string", "maxLength": 1500 },
+        "revenueProjection": { "type": "string", "maxLength": 1500 },
+        "profitProjection": { "type": "string", "maxLength": 1500 },
+        "dailyPlan": { "type": "string", "maxLength": 2000 },
+        "risksAndRecommendations": { "type": "string", "maxLength": 2000 },
+        "disclaimer": { "type": "string", "maxLength": 500 },
+        "generatedBy": { "type": "string", "enum": ["gemini", "template_fallback"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "userId", "recommendedTypes", "capitalEstimate", "coopEstimate", "feedEstimate", "operationalCostEstimate", "productionEstimate", "revenueProjection", "profitProjection", "dailyPlan", "risksAndRecommendations", "disclaimer", "generatedBy", "createdAt"]
+    },
+    "Coop": {
+      "title": "Coop",
+      "description": "Livestock coop or pond unit inside a farm.",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "capacity": { "type": "integer" },
+        "currentCount": { "type": "integer" },
+        "condition": { "type": "string", "enum": ["baik", "perlu_perbaikan", "rusak"] },
+        "cleanliness": { "type": "string", "enum": ["bersih", "cukup", "perlu_sanitasi"] },
+        "sanitationSchedule": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "name", "category", "capacity", "currentCount", "condition", "cleanliness", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LivestockBatch": {
+      "title": "LivestockBatch",
+      "description": "Livestock batch or individual record.",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "coopId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "customCategory": { "type": "string", "maxLength": 60 },
+        "count": { "type": "integer" },
+        "ageWeeks": { "type": "integer" },
+        "acquiredDate": { "type": "string", "maxLength": 20 },
+        "acquisitionType": { "type": "string", "enum": ["beli", "tetas", "lahir"] },
+        "status": { "type": "string", "enum": ["aktif", "karantina", "terjual", "arsip"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "name", "category", "count", "ageWeeks", "acquiredDate", "acquisitionType", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "FeedItem": {
+      "title": "FeedItem",
+      "description": "Feed inventory stock item.",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "stockKg": { "type": "number" },
+        "dailyConsumptionKg": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "minThresholdKg": { "type": "number" },
+        "supplier": { "type": "string", "maxLength": 100 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "name", "category", "stockKg", "dailyConsumptionKg", "unitPrice", "minThresholdKg", "createdBy", "createdAt", "updatedAt"]
+    },
+    "FeedRecord": {
+      "title": "FeedRecord",
+      "description": "Daily feeding event log.",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "feedId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "feedName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "coopId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "batchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "quantityKg": { "type": "number" },
+        "cost": { "type": "number" },
+        "fedAt": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "feedName", "quantityKg", "cost", "fedAt", "createdBy", "createdAt"]
+    },
+    "HealthRecord": {
+      "title": "HealthRecord",
+      "description": "Health checkup, illness, medication, vitamin, vaccination, or mortality record.",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "batchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "batchName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "recordType": { "type": "string", "enum": ["pemeriksaan", "sakit", "pengobatan", "vitamin", "vaksinasi", "kematian"] },
+        "condition": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "symptoms": { "type": "string", "maxLength": 400 },
+        "treatment": { "type": "string", "maxLength": 400 },
+        "medicationName": { "type": "string", "maxLength": 120 },
+        "dosage": { "type": "string", "maxLength": 120 },
+        "mortalityCount": { "type": "integer" },
+        "cost": { "type": "number" },
+        "vetVerified": { "type": "boolean" },
+        "recordedAt": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "batchName", "recordType", "condition", "mortalityCount", "cost", "vetVerified", "recordedAt", "createdBy", "createdAt"]
+    },
+    "ProductionRecord": {
+      "title": "ProductionRecord",
+      "description": "Daily livestock production harvest entry.",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "batchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "batchName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productType": { "type": "string", "enum": ["telur", "susu", "daging", "panen"] },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "qualityGrade": { "type": "string", "maxLength": 30 },
+        "estimatedValue": { "type": "number" },
+        "recordedAt": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "batchName", "productType", "quantity", "unit", "estimatedValue", "recordedAt", "createdBy", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial ledger entry (capital, income, expense).",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "txType": { "type": "string", "enum": ["modal", "pemasukan", "pengeluaran"] },
+        "category": { "type": "string", "enum": ["pakan", "obat", "tenaga_kerja", "kandang", "penjualan", "modal", "lainnya"] },
+        "amount": { "type": "number" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "txDate": { "type": "string", "maxLength": 32 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "txType", "category", "amount", "description", "txDate", "createdBy", "createdAt"]
+    },
+    "ScheduleItem": {
+      "title": "ScheduleItem",
+      "description": "Scheduled farm activity and reminder.",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "activityType": { "type": "string", "enum": ["pakan", "minum", "vaksin", "vitamin", "sanitasi", "pemeriksaan"] },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "dueTime": { "type": "string", "maxLength": 10 },
+        "recurrence": { "type": "string", "enum": ["sekali", "harian", "mingguan", "bulanan"] },
+        "coopId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "batchId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "status": { "type": "string", "enum": ["pending", "completed", "skipped"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "title", "activityType", "dueDate", "dueTime", "recurrence", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "AI Assistant conversation message with explicit data basis.",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "dataBasis": { "type": "array" },
+        "consentGranted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "userId", "role", "message", "dataBasis", "consentGranted", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable activity audit log per farm.",
+      "type": "object",
+      "properties": {
+        "farmId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "entityType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmId", "farmOwnerId", "userId", "action", "entityType", "entityId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User non-PII profile."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "User isolated PII record (email, phone, location)."
+    },
+    "/farms/{farmId}": {
+      "schema": { "$ref": "#/entities/Farm" },
+      "description": "Top-level farm document supporting multi-farm isolation."
+    },
+    "/farms/{farmId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/FarmMember" },
+      "description": "Farm RBAC membership."
+    },
+    "/farms/{farmId}/onboarding/{docId}": {
+      "schema": { "$ref": "#/entities/OnboardingResponse" },
+      "description": "Onboarding questionnaire response per farm."
+    },
+    "/farms/{farmId}/business_plans/{planId}": {
+      "schema": { "$ref": "#/entities/BusinessPlan" },
+      "description": "Generated AI Business Planner simulation reports."
+    },
+    "/farms/{farmId}/coops/{coopId}": {
+      "schema": { "$ref": "#/entities/Coop" },
+      "description": "Farm coops and ponds."
+    },
+    "/farms/{farmId}/livestock_batches/{batchId}": {
+      "schema": { "$ref": "#/entities/LivestockBatch" },
+      "description": "Livestock groups and batch records."
+    },
+    "/farms/{farmId}/feed_inventory/{feedId}": {
+      "schema": { "$ref": "#/entities/FeedItem" },
+      "description": "Feed inventory and daily consumption rates."
+    },
+    "/farms/{farmId}/feed_records/{recordId}": {
+      "schema": { "$ref": "#/entities/FeedRecord" },
+      "description": "Feeding history logs."
+    },
+    "/farms/{farmId}/health_records/{recordId}": {
+      "schema": { "$ref": "#/entities/HealthRecord" },
+      "description": "Health, medication, vaccination, and mortality logs."
+    },
+    "/farms/{farmId}/production_records/{recordId}": {
+      "schema": { "$ref": "#/entities/ProductionRecord" },
+      "description": "Daily production outputs."
+    },
+    "/farms/{farmId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Financial transactions ledger."
+    },
+    "/farms/{farmId}/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduleItem" },
+      "description": "Farm activity schedules and reminders."
+    },
+    "/farms/{farmId}/ai_conversations/{convId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "AI Assistant chat history."
+    },
+    "/farms/{farmId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable farm activity audit trail."
+    }
+  }
+}

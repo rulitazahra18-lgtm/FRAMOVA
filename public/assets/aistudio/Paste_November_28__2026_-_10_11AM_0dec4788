@@ -1,0 +1,563 @@
+TEMPLATE PRD — Aplikasi Peternakan
+PRD Template
+SmartFarm AI
+Smart Livestock Management Platform
+
+Platform digital untuk mengelola, memantau, merawat, dan mengembangkan bisnis peternakan dengan bantuan AI.
+
+
+
+
+
+
+
+
+
+dribbble.com
+
+
+Target pengguna
+
+Peternak pemula hingga profesional
+
+Platform
+
+Mobile dan Web Responsive
+
+Teknologi
+
+Artificial Intelligence
+
+Model bisnis
+
+Freemium / SaaS
+
+
+
+1. OVERVIEW
+1.1 Latar Belakang
+Banyak peternak masih melakukan pencatatan secara manual, seperti:
+- Jumlah ternak.
+- Pemberian pakan.
+- Pemberian vitamin dan obat.
+- Produksi telur atau daging.
+- Biaya operasional.
+- Pendapatan dan keuntungan.
+- Jadwal perawatan ternak.
+Hal tersebut dapat menyebabkan kesalahan pencatatan dan kesulitan dalam mengambil keputusan.
+
+SmartFarm AI hadir sebagai solusi untuk membantu peternak mengelola seluruh aktivitas peternakan dalam satu aplikasi.
+1.2 Tujuan Produk
+1. Memudahkan pengelolaan peternakan.
+2. Membantu peternak memantau kesehatan ternak.
+3. Mengatur jadwal perawatan otomatis.
+4. Menghitung modal, biaya, pendapatan, dan keuntungan.
+5. Memberikan rekomendasi berbasis AI.
+6. Membantu peternak mengembangkan bisnisnya.
+1.3 Target Pengguna
+Pengguna	Kebutuhan
+Pemula	Belajar memulai peternakan
+Peternak kecil	Mengelola ternak
+Peternak menengah	Mengontrol operasional
+Peternak besar	Mengelola banyak kandang
+Pengusaha	Analisis bisnis peternakan
+
+2. REQUIREMENT
+2.1 Functional Requirements
+Aplikasi harus memiliki kemampuan:
+- Registrasi dan login.
+- Onboarding pengguna.
+- Pengaturan profil peternakan.
+- Pengelolaan berbagai jenis ternak.
+- Pengelolaan kandang.
+- Pencatatan pakan.
+- Pencatatan kesehatan.
+- Penjadwalan aktivitas.
+- Pencatatan produksi.
+- Pengelolaan keuangan.
+- Laporan peternakan.
+- AI Assistant.
+- Notifikasi dan pengingat.
+2.2 Non-Functional Requirements
+- Tampilan responsif.
+- Mudah digunakan pemula.
+- Keamanan autentikasi.
+- Database terstruktur.
+- Performa cepat.
+- Data tersimpan secara konsisten.
+- Mendukung pengembangan skala besar.
+- Penanganan koneksi internet yang tidak stabil.
+3. ONBOARDING SYSTEM
+Bagian penting
+Onboarding menjadi proses pertama ketika pengguna membuka aplikasi untuk pertama kali.
+
+Tujuannya adalah memahami kondisi peternakan pengguna agar dashboard dan rekomendasi AI dapat disesuaikan.
+3.1 Alur Onboarding
+Splash Screen
+
+Logo dan identitas aplikasi
+
+Welcome Screen
+
+Perkenalan dan manfaat aplikasi
+
+Login / Register
+
+Membuat atau masuk akun
+
+
+Smart Onboarding
+
+Mengidentifikasi kebutuhan peternak
+
+AI Business Planner
+
+Analisis dan rekomendasi peternakan
+
+Dashboard Personal
+
+Dashboard sesuai kondisi peternakan
+
+
+3.2 Detail Halaman Onboarding
+ONB-01 — Welcome Screen
+
+Isi:
+- Logo aplikasi.
+- Nama aplikasi.
+- Tagline.
+- Ilustrasi peternakan.
+- Tombol Mulai.
+ONB-02 — Profil Pengguna
+
+Data yang dikumpulkan:
+- Nama pengguna.
+- Nomor telepon atau email.
+- Lokasi peternakan.
+- Pengalaman beternak.
+Pilihan pengalaman:
+- Pemula.
+- Menengah.
+- Profesional.
+ONB-03 — Jenis Peternakan
+
+Pengguna bisa memilih satu atau lebih jenis peternakan.
+
+
+
+
+
+
+
+
+
+
+Ayam petelur
+
+
+
+
+
+
+
+
+
+
+
+Ayam pedaging
+
+
+
+
+
+
+
+
+
+
+
+Bebek / Itik
+
+
+
+
+
+
+
+
+
+
+
+Kambing
+
+
+
+
+
+
+
+
+
+
+
+Sapi
+
+
+
+
+
+
+
+
+
+
+
+Ikan
+
+
+Jenis ternak harus dapat ditambah melalui kategori lainnya.
+
+ONB-04 — Kondisi Peternakan
+
+Pertanyaan:
+- Apakah sudah memiliki lahan?
+- Apakah sudah memiliki kandang?
+- Apakah sudah memiliki ternak?
+- Berapa jumlah ternak?
+- Berapa jumlah kandang?
+- Berapa luas lahan?
+- Bagaimana sistem pengelolaan?
+ONB-05 — Modal dan Anggaran
+
+Input:
+- Modal tersedia.
+- Anggaran pakan.
+- Anggaran obat dan vitamin.
+- Anggaran operasional.
+- Anggaran pengembangan.
+ONB-06 — Target Peternakan
+
+Pilihan target:
+- Memulai peternakan.
+- Meningkatkan produksi.
+- Mengurangi biaya.
+- Meningkatkan keuntungan.
+- Memperluas peternakan.
+- Mengelola peternakan yang sudah berjalan.
+ONB-07 — Preferensi Pengelolaan
+
+Pilihan:
+- Dikelola sendiri.
+- Bersama keluarga.
+- Menggunakan karyawan.
+- Dikelola oleh tim.
+ONB-08 — AI Business Planner
+
+AI menganalisis seluruh informasi onboarding dan menghasilkan:
+1. Rekomendasi jenis ternak.
+2. Estimasi kebutuhan modal.
+3. Estimasi kebutuhan kandang.
+4. Estimasi kebutuhan pakan.
+5. Estimasi biaya operasional.
+6. Estimasi produksi.
+7. Proyeksi pendapatan.
+8. Proyeksi keuntungan.
+9. Rencana kegiatan harian.
+10. Risiko dan rekomendasi.
+Hasilnya berupa simulasi, bukan jaminan keuntungan atau diagnosis kesehatan ternak.
+4. CORE FEATURES
+Berikut modul utama yang harus dimiliki aplikasi.
+4.1 Dashboard
+
+
+
+
+
+
+
+
+dribbble.com
+
+
+Informasi yang ditampilkan:
+- Total ternak.
+- Jumlah kandang.
+- Kondisi kesehatan.
+- Produksi hari ini.
+- Pengeluaran hari ini.
+- Pendapatan hari ini.
+- Estimasi keuntungan.
+- Jadwal aktivitas.
+- Notifikasi penting.
+Dashboard harus berubah secara dinamis berdasarkan data peternakan pengguna.
+4.2 Manajemen Ternak
+
+
+
+
+
+
+
+
+litefarm.org
+
+
+Fitur:
+- Tambah ternak.
+- Edit data ternak.
+- Hapus atau arsipkan data.
+- Kategori ternak.
+- Jumlah ternak.
+- Umur ternak.
+- Tanggal pembelian atau penetasan.
+- Riwayat ternak.
+- Status ternak.
+- Dokumentasi foto.
+4.3 Manajemen Kandang
+Fitur:
+- Tambah kandang.
+- Kapasitas kandang.
+- Jumlah ternak per kandang.
+- Kondisi kandang.
+- Kebersihan kandang.
+- Jadwal sanitasi.
+- Riwayat kandang.
+4.4 Manajemen Pakan
+Fitur:
+- Jenis pakan.
+- Jumlah pakan.
+- Konsumsi pakan harian.
+- Stok pakan.
+- Harga pakan.
+- Biaya pakan.
+- Jadwal pemberian pakan.
+- Riwayat pemberian pakan.
+4.5 Manajemen Kesehatan
+
+
+
+
+
+
+
+
+elevify.com
+
+
+Fitur:
+- Catatan kondisi kesehatan.
+- Riwayat penyakit.
+- Catatan pengobatan.
+- Pemberian vitamin.
+- Jadwal vaksinasi.
+- Jadwal pemeriksaan.
+- Catatan kematian ternak.
+- Dokumentasi gejala.
+AI dapat membantu memberikan informasi awal, tetapi kasus penyakit harus dikonfirmasi tenaga kesehatan hewan.
+4.6 Manajemen Produksi
+Fitur:
+- Produksi telur.
+- Produksi susu.
+- Produksi daging.
+- Hasil panen.
+- Jumlah produksi harian.
+- Grafik produksi.
+- Perbandingan produksi.
+4.7 Manajemen Keuangan
+
+
+
+
+
+
+
+
+larksuite.com
+
+
+Fitur:
+- Modal awal.
+- Pemasukan.
+- Pengeluaran.
+- Pembelian pakan.
+- Pembelian obat.
+- Biaya tenaga kerja.
+- Penjualan hasil ternak.
+- Laba dan rugi.
+- Laporan bulanan.
+4.8 Kalender dan Jadwal
+Fitur:
+- Jadwal pemberian pakan.
+- Jadwal minum.
+- Jadwal vaksin.
+- Jadwal pemberian vitamin.
+- Jadwal pembersihan kandang.
+- Jadwal pemeriksaan.
+- Pengingat otomatis.
+4.9 AI Assistant
+
+
+
+
+
+
+
+
+linkedin.com
+
+
+Kemampuan AI:
+- Menjawab pertanyaan peternakan.
+- Memberikan panduan perawatan.
+- Menganalisis kebutuhan pakan.
+- Membantu menganalisis biaya.
+- Membuat jadwal kegiatan.
+- Membantu menganalisis produktivitas.
+- Memberikan rekomendasi pengembangan usaha.
+- Membantu membaca laporan peternakan.
+AI harus menggunakan data peternakan pengguna dengan izin dan menampilkan dasar rekomendasinya.
+4.10 Laporan dan Analitik
+- Laporan harian.
+- Laporan mingguan.
+- Laporan bulanan.
+- Grafik produksi.
+- Grafik keuangan.
+- Grafik pertumbuhan ternak.
+- Grafik konsumsi pakan.
+- Export PDF dan Excel.
+5. USER FLOW
+Alur penggunaan setelah onboarding:
+#chatgpt-mermaid-_r_rl_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_rl_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_rl_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_rl_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_rl_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rl_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_rl_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_rl_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_rl_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_rl_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_rl_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_rl_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rl_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rl_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_rl_ p{margin:0;}#chatgpt-mermaid-_r_rl_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rl_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rl_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rl_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_rl_ .label text,#chatgpt-mermaid-_r_rl_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rl_ .node rect,#chatgpt-mermaid-_r_rl_ .node circle,#chatgpt-mermaid-_r_rl_ .node ellipse,#chatgpt-mermaid-_r_rl_ .node polygon,#chatgpt-mermaid-_r_rl_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_rl_ .rough-node .label text,#chatgpt-mermaid-_r_rl_ .node .label text,#chatgpt-mermaid-_r_rl_ .image-shape .label,#chatgpt-mermaid-_r_rl_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_rl_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_rl_ .rough-node .label,#chatgpt-mermaid-_r_rl_ .node .label,#chatgpt-mermaid-_r_rl_ .image-shape .label,#chatgpt-mermaid-_r_rl_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_rl_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_rl_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rl_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rl_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_rl_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_rl_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_rl_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_rl_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_rl_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_rl_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_rl_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rl_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rl_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_rl_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rl_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_rl_ .icon-shape,#chatgpt-mermaid-_r_rl_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_rl_ .icon-shape p,#chatgpt-mermaid-_r_rl_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_rl_ .icon-shape .label rect,#chatgpt-mermaid-_r_rl_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_rl_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_rl_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_rl_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_rl_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_rl_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_rl_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_rl_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rl_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_rl_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_rl_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_rl_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rl_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_rl_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_rl_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rl_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_rl_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_rl_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rl_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_rl_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rl_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_rl_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_rl_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_rl_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_rl_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_rl_ .node rect,#chatgpt-mermaid-_r_rl_ .node circle,#chatgpt-mermaid-_r_rl_ .node ellipse,#chatgpt-mermaid-_r_rl_ .node polygon,#chatgpt-mermaid-_r_rl_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_rl_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_rl_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_rl_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_rl_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rl_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Pengguna membuka aplikasiSudah punya akun?RegistrasiLoginOnboardingOnboarding selesai?AI Business PlannerDashboardManajemen TernakManajemen PakanManajemen KesehatanKeuanganAI AssistantLaporanBelumSudahBelumSudah
+
+
+
+
+
+6. NAVIGATION STRUCTURE
+Rekomendasi Bottom Navigation:
+Home
+
+Ternak
+
+Jadwal
+
+Keuangan
+
+Profil
+
+
+
+Ilustrasi struktur navigasi aplikasi
+
+Menu tambahan yang dapat diakses dari dashboard:
+- Kandang.
+- Pakan.
+- Kesehatan.
+- Produksi.
+- Laporan.
+- AI Assistant.
+- Business Planner.
+7. DATABASE SCHEMA
+Berikut rancangan database awal.
+Tabel	Fungsi
+users	Data pengguna
+farms	Data peternakan
+farm_members	Anggota peternakan
+onboarding_responses	Jawaban onboarding
+business_plans	Rencana bisnis
+livestock_types	Kategori ternak
+livestock_batches	Kelompok ternak
+livestock_records	Data individu ternak
+coops	Data kandang
+feed_types	Jenis pakan
+feed_records	Catatan pemberian pakan
+feed_inventory	Stok pakan
+health_records	Riwayat kesehatan
+medication_records	Riwayat pengobatan
+vaccination_records	Riwayat vaksin
+production_records	Data produksi
+transactions	Data keuangan
+schedules	Jadwal aktivitas
+notifications	Notifikasi
+ai_conversations	Riwayat percakapan AI
+ai_recommendations	Hasil rekomendasi AI
+
+Relasi Database
+#chatgpt-mermaid-_r_rs_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_rs_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_rs_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_rs_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_rs_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rs_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_rs_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_rs_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_rs_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_rs_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_rs_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_rs_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rs_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rs_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_rs_ p{margin:0;}#chatgpt-mermaid-_r_rs_ .entityBox{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_rs_ .relationshipLabelBox{fill:rgb(48, 48, 48);opacity:0.7;background-color:rgb(48, 48, 48);}#chatgpt-mermaid-_r_rs_ .relationshipLabelBox rect{opacity:0.5;}#chatgpt-mermaid-_r_rs_ .labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-_r_rs_ .edgeLabel{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_rs_ .edgeLabel .label rect{fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_rs_ .edgeLabel .label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rs_ .edgeLabel .label{fill:rgb(31, 78, 148);font-size:14px;}#chatgpt-mermaid-_r_rs_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rs_ .edge-pattern-dashed{stroke-dasharray:8,8;}#chatgpt-mermaid-_r_rs_ .node rect,#chatgpt-mermaid-_r_rs_ .node circle,#chatgpt-mermaid-_r_rs_ .node ellipse,#chatgpt-mermaid-_r_rs_ .node polygon{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_rs_ .relationshipLine{stroke:rgb(175, 175, 175);stroke-width:1px;fill:none;}#chatgpt-mermaid-_r_rs_ .marker{fill:none!important;stroke:rgb(175, 175, 175)!important;stroke-width:1;}#chatgpt-mermaid-_r_rs_ [data-look=neo].labelBkg{background-color:rgba(48, 48, 48, 0.5);}#chatgpt-mermaid-_r_rs_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_rs_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_rs_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_rs_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_rs_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rs_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_rs_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_rs_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_rs_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rs_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_rs_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_rs_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rs_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_rs_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_rs_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rs_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_rs_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rs_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}USERSFARMSFARM_MEMBERSONBOARDING_RESPONSESBUSINESS_PLANSCOOPSLIVESTOCK_BATCHESLIVESTOCK_TYPESFEED_RECORDSHEALTH_RECORDSPRODUCTION_RECORDSTRANSACTIONSSCHEDULESAI_CONVERSATIONSownshasrecordsgenerateshasmanagesclassifieshousesconsumeshasproducesrecordsscheduleschats
+
+
+
+
+
+Catatan: seluruh tabel operasional sebaiknya memiliki farm_id agar data masing-masing peternakan terpisah. Tambahkan audit log, timestamp, dan kebijakan akses berdasarkan pengguna.
+8. ARCHITECTURE
+Rekomendasi arsitektur aplikasi:
+#chatgpt-mermaid-_r_rt_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_rt_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_rt_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_rt_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_rt_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rt_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_rt_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_rt_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_rt_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_rt_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_rt_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_rt_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rt_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rt_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_rt_ p{margin:0;}#chatgpt-mermaid-_r_rt_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rt_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rt_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rt_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_rt_ .label text,#chatgpt-mermaid-_r_rt_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rt_ .node rect,#chatgpt-mermaid-_r_rt_ .node circle,#chatgpt-mermaid-_r_rt_ .node ellipse,#chatgpt-mermaid-_r_rt_ .node polygon,#chatgpt-mermaid-_r_rt_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_rt_ .rough-node .label text,#chatgpt-mermaid-_r_rt_ .node .label text,#chatgpt-mermaid-_r_rt_ .image-shape .label,#chatgpt-mermaid-_r_rt_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_rt_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_rt_ .rough-node .label,#chatgpt-mermaid-_r_rt_ .node .label,#chatgpt-mermaid-_r_rt_ .image-shape .label,#chatgpt-mermaid-_r_rt_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_rt_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_rt_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rt_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rt_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_rt_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_rt_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_rt_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_rt_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_rt_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_rt_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_rt_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rt_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rt_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_rt_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_rt_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_rt_ .icon-shape,#chatgpt-mermaid-_r_rt_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_rt_ .icon-shape p,#chatgpt-mermaid-_r_rt_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_rt_ .icon-shape .label rect,#chatgpt-mermaid-_r_rt_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_rt_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_rt_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_rt_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_rt_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_rt_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_rt_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_rt_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rt_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_rt_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_rt_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_rt_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rt_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_rt_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_rt_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rt_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_rt_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_rt_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rt_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_rt_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_rt_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_rt_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_rt_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_rt_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_rt_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_rt_ .node rect,#chatgpt-mermaid-_r_rt_ .node circle,#chatgpt-mermaid-_r_rt_ .node ellipse,#chatgpt-mermaid-_r_rt_ .node polygon,#chatgpt-mermaid-_r_rt_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_rt_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_rt_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_rt_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_rt_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_rt_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}React + TypeScript FrontendApplication LayerBackend APIAuthenticationDatabaseStorageAI ServiceAI ModelNotification Service
+
+
+
+
+
+Rekomendasi teknologi:
+Bagian	Teknologi
+Frontend	React + TypeScript
+Styling	Tailwind CSS
+Backend	Supabase
+Database	PostgreSQL
+Authentication	Supabase Auth
+Storage	Supabase Storage
+AI	Gemini API
+Chart	Recharts
+Deployment	Vercel
+
+Teknologi ini merupakan rekomendasi dan dapat disesuaikan dengan proyek yang sudah ada.
+9. DESIGN & TECHNICAL CONSTRAINTS
+9.1 Design Guidelines
+- Modern dan minimalis.
+- Mudah dipahami peternak pemula.
+- Warna utama hijau.
+- Warna pendukung putih dan abu-abu.
+- Ikon mudah dikenali.
+- Navigasi sederhana.
+- Form input tidak terlalu rumit.
+- Mobile-first responsive design.
+9.2 Technical Constraints
+- Setiap pengguna hanya dapat mengakses data yang diizinkan.
+- Data harus tersimpan di database, bukan hanya state frontend.
+- AI tidak boleh membuat angka produksi atau keuntungan tanpa dasar data.
+- Perhitungan keuangan harus menggunakan rumus yang dapat diuji.
+- Sistem harus mendukung banyak peternakan dalam satu akun.
+- Fitur penting tetap memiliki tampilan saat AI tidak tersedia.
+- Jadwal dan notifikasi harus memiliki mekanisme pemrosesan di backend.
+10. SECURITY & DATA PRIVACY
+- Autentikasi pengguna.
+- Role-based access control.
+- Row Level Security (RLS).
+- Validasi input.
+- Perlindungan API key.
+- Backup database.
+- Audit aktivitas penting.
+- Pembatasan akses data AI.
+- Persetujuan penggunaan data pengguna.
+11. BUSINESS MODEL
+Model	Keterangan
+Free	Pencatatan dasar
+Premium	Analitik dan laporan lanjutan
+AI Premium	AI Assistant dan analisis
+Business	Multi-kandang dan multi-pengguna
+Enterprise	Solusi peternakan skala besar
+
+12. DEVELOPMENT ROADMAP
+Rekomendasi urutan pengembangan:
+Tahap	Fitur
+1	Authentication dan onboarding
+2	Dashboard
+3	Manajemen ternak dan kandang
+4	Manajemen pakan
+5	Manajemen kesehatan
+6	Produksi dan keuangan
+7	Kalender dan notifikasi
+8	AI Assistant
+9	Business Planner
+10	Laporan dan analitik
+11	Testing dan deployment
